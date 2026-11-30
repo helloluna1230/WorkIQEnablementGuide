@@ -85,13 +85,17 @@
 - **情况 B｜已有支出策略：**  
   不需要重复激活，直接切到 **Configuration** 选项卡，进入下方 2.2 核对配置。
 
-**界面核对：** 激活完成后，选择 **Manage configuration** 进入策略配置。
+![首次激活计费策略后的完成提示](images/figure-03.png)
+
+*图 3：首次激活计费策略后的完成提示*
 
 ### 2.2 逐项核对 4 个关键配置
 
 在 **Configuration** 列表中打开适用策略（本例为 `All Users Policy`），按顺序核对以下 4 项并记录策略名与核对时间：
 
-**界面核对：** 在 **Configuration** 的支出策略列表中打开目标策略，确认其状态为 **Enabled**。
+![Cost management 中的 Configuration 入口（局部）](images/figure-04.png)
+
+*图 4：Cost management 中的 Configuration 入口（局部）*
 
 **界面核对：** 在策略详情中分别查看覆盖范围、服务、计费方式、限额和告警。
 
@@ -102,14 +106,18 @@
 
 3. **服务勾选（Agents and services）：** 确认明确勾选了 **Work IQ API**（只勾其他 Copilot 服务不算）。同时核对 **Auto-apply new services**（示例中为 `On`，新服务会自动纳入计费，是否保留由预算负责人拍板）。
 
-**界面核对：** 在服务清单中找到 **Work IQ API for custom apps and agents**，核对它和自动纳入开关。
+![Work IQ API 服务选项与自动纳入设置](images/figure-07.png)
+
+*图 7：Work IQ API 服务选项与自动纳入设置*
 
 4. **限额、告警与重叠策略（Spending limits / Alerts）：**[R3][R8]
    - **额度下限：** 每用户月度限额最低不少于 **2,000 credits/人/月**（若选 `No limit` 须有明确审批，不要把示例值当推荐设置）。
    - **超额与扣费规则：** 达到限额后用户当月剩余时间会暂停访问，次月 1 日重置；扣费始终**优先消耗预付费额度**（capacity packs / pre-purchase plans），用完才走 `Pay-as-you-go`。
    - **告警与重叠：** 核对告警阈值与接收人（触达阈值后每日发邮件直至重置或调高额度；示例中的 `Alerts Off` 不是建议值）；若测试用户同时落入多条策略，按官方优先级确认最终生效策略，并先记下预期扣费订阅，等第 5 步测完再核对实际账单。
 
-**界面核对：** 在 **Spending limits / Alerts** 中分别核对策略限额、每用户限额和告警。
+![月度限额、用户限额与告警选项](images/figure-08.png)
+
+*图 8：月度限额、用户限额与告警选项*
 
 ---
 
@@ -126,9 +134,13 @@
 
 > 状态显示 `Available` 只说明注册表里可用，不代表用户已经能调通数据。
 
-**界面核对：** 结果中可能同时出现多个服务专用服务器，选择名称为 **Work IQ MCP** 的条目。
+![MCP servers 列表中的 Work IQ MCP](images/figure-09.png)
 
-**界面核对：** 在 **Overview → Details** 查看发布者和 **Server URL**。
+*图 9：MCP servers 列表中的 Work IQ MCP*
+
+![核对发布者与 MCP 服务地址](images/figure-10.png)
+
+*图 10：核对发布者与 MCP 服务地址*
 
 ### 3.2 检查路径访问与写操作开关
 
@@ -136,14 +148,18 @@
 
 - **如果页面提示只读：** 先确认已激活 AI Administrator 或 Global Administrator，刷新页面即可恢复可编辑，无需重复赋权。
 
-**界面核对：** 若策略页面显示只读，先确认管理员的角色和当前会话。
+![策略页的只读访问提示](images/figure-11.png)
+
+*图 11：策略页的只读访问提示*
 
 - **核对读写规则：**
   1. 确认测试需要的 **Path Access** 路径已 `Enabled`。
   2. 往下翻单独检查**写操作开关**：只读试点应保持写操作关闭（留证时单独确认写操作状态）。
   3. 任何策略修改须先审批；保存后生效传播**最长可能需要 24 小时**，不能靠刷新页面就以为生效。[R4]
 
-**界面核对：** 在 **Path Access** 确认查询所需路径，并在写操作区域另行核对写权限。
+![Path Access 设置入口（局部）](images/figure-12.png)
+
+*图 12：Path Access 设置入口（局部）*
 
 ---
 
@@ -220,7 +236,9 @@ https://graph.microsoft.com/v1.0/servicePrincipals?$filter=appId%20eq%20%27fdcc1
 
    如果尚未获得所需的管理员同意，先由有权限的管理员审查应用申请的全部权限，再选择 **授予管理员同意（Grant admin consent）**。委派权限和 Microsoft Graph **应用程序权限**的同意角色要求不同，按实际申请的权限核对，不要为排障扩大授权。[R6]
 
-   **界面核对：** 在管理员同意列表中核对资源为 **Work IQ**、权限为 `WorkIQAgent.Ask`、类型为委派。
+   ![WorkIQAgent.Ask 委派权限记录（局部）](images/figure-16.png)
+
+   *图 16：WorkIQAgent.Ask 委派权限记录（局部）*
 
 ---
 
